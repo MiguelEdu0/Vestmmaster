@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VestMaster — Seu Caminho para a Aprovação</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ SIDEBAR ═══════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <i data-lucide="zap"></i>
+      </div>
+      <span class="logo-text">Vest<strong>Master</strong></span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="Recolher menu">
+      <i data-lucide="panel-left-close"></i>
+    </button>
+  </div>
+
+  <!-- Perfil do estudante -->
+  <div class="sidebar-profile">
+    <div class="avatar">
+      <span id="avatarInitial">E</span>
+      <div class="level-badge" id="sidebarLevel">1</div>
+    </div>
+    <div class="profile-info">
+      <span class="profile-name" id="sidebarName">Estudante</span>
+      <span class="profile-xp" id="sidebarXp">0 XP</span>
+    </div>
+  </div>
+
+  <!-- Navegação principal -->
+  <nav class="sidebar-nav">
+    <button class="nav-item active" data-page="dashboard">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" data-page="materias">
+      <i data-lucide="book-open"></i>
+      <span>Matérias</span>
+    </button>
+    <button class="nav-item" data-page="planejamento">
+      <i data-lucide="calendar-days"></i>
+      <span>Planejamento</span>
+    </button>
+    <button class="nav-item" data-page="assuntos">
+      <i data-lucide="list-checks"></i>
+      <span>Assuntos</span>
+    </button>
+    <button class="nav-item" data-page="revisoes">
+      <i data-lucide="refresh-cw"></i>
+      <span>Revisões</span>
+      <span class="badge" id="revisoesCount">0</span>
+    </button>
+    <button class="nav-item" data-page="simulados">
+      <i data-lucide="bar-chart-2"></i>
+      <span>Simulados</span>
+    </button>
+    <button class="nav-item" data-page="anotacoes">
+      <i data-lucide="notebook-pen"></i>
+      <span>Anotações</span>
+    </button>
+    <button class="nav-item" data-page="metas">
+      <i data-lucide="target"></i>
+      <span>Metas</span>
+    </button>
+    <button class="nav-item" data-page="conquistas">
+      <i data-lucide="trophy"></i>
+      <span>Conquistas</span>
+    </button>
+  </nav>
+
+  <!-- Streaks + controles inferiores -->
+  <div class="sidebar-footer">
+    <div class="streak-display">
+      <i data-lucide="flame"></i>
+      <span id="streakDisplay">0 dias</span>
+    </div>
+    <div class="footer-controls">
+      <button id="themeToggle" title="Alternar tema">
+        <i data-lucide="sun"></i>
+      </button>
+      <button id="settingsBtn" title="Configurações">
+        <i data-lucide="settings"></i>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- Overlay para mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ═══════════════════════════════════════════ MAIN ═══════════ -->
+<main class="main-content" id="mainContent">
+
+  <!-- Topbar mobile -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn">
+      <i data-lucide="menu"></i>
+    </button>
+    <span class="topbar-title" id="topbarTitle">Dashboard</span>
+    <div class="topbar-actions">
+      <button id="quickStudyBtn" class="btn btn-primary btn-sm">
+        <i data-lucide="timer"></i>
+        <span>Estudar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─────────── PAGE: DASHBOARD ─────────── -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle" id="dashGreeting">Bom dia, Estudante! 🚀</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="startTimerBtn">
+          <i data-lucide="play"></i> Iniciar Sessão
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards de estatísticas -->
+    <div class="stats-grid">
+      <div class="stat-card" data-color="blue">
+        <div class="stat-icon"><i data-lucide="clock"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Hoje</span>
+          <span class="stat-value" id="hojeHoras">0h 0m</span>
+        </div>
+        <div class="stat-trend up"><i data-lucide="trending-up"></i></div>
+      </div>
+      <div class="stat-card" data-color="green">
+        <div class="stat-icon"><i data-lucide="calendar-check"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Esta Semana</span>
+          <span class="stat-value" id="semanaHoras">0h</span>
+        </div>
+        <div class="stat-trend up"><i data-lucide="trending-up"></i></div>
+      </div>
+      <div class="stat-card" data-color="amber">
+        <div class="stat-icon"><i data-lucide="zap"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">XP Total</span>
+          <span class="stat-value" id="dashXp">0</span>
+        </div>
+        <div class="stat-trend"><i data-lucide="star"></i></div>
+      </div>
+      <div class="stat-card" data-color="purple">
+        <div class="stat-icon"><i data-lucide="flame"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Sequência</span>
+          <span class="stat-value" id="dashStreak">0 dias</span>
+        </div>
+        <div class="stat-trend"><i data-lucide="award"></i></div>
+      </div>
+    </div>
+
+    <!-- Progresso semanal + Matérias -->
+    <div class="dashboard-grid">
+      <!-- Gráfico horas semana -->
+      <div class="card chart-card">
+        <div class="card-header">
+          <h3>Horas por Dia</h3>
+          <span class="card-badge">Semana</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="weekChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Progresso matérias -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Progresso por Matéria</h3>
+          <button class="text-btn" data-page="materias">Ver todas</button>
+        </div>
+        <div id="dashMaterias" class="materia-progress-list"></div>
+      </div>
+    </div>
+
+    <!-- Revisões pendentes + Metas do dia -->
+    <div class="dashboard-grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3><i data-lucide="refresh-cw"></i> Revisões Pendentes</h3>
+        </div>
+        <div id="dashRevisoes" class="revision-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3><i data-lucide="target"></i> Metas do Dia</h3>
+        </div>
+        <div id="dashMetas" class="meta-list"></div>
+      </div>
+    </div>
+
+    <!-- Timer flutuante (quando ativo) -->
+    <div class="timer-float" id="timerFloat" style="display:none">
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="timer-subject" id="timerSubject">Estudando...</div>
+      <div class="timer-controls">
+        <button id="timerPause"><i data-lucide="pause"></i></button>
+        <button id="timerStop" class="danger"><i data-lucide="square"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── PAGE: MATÉRIAS ─────────── -->
+  <section class="page" id="page-materias">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Matérias</h1>
+        <p class="page-subtitle">Gerencie suas disciplinas</p>
+      </div>
+      <button class="btn btn-primary" id="addMateriaBtn">
+        <i data-lucide="plus"></i> Nova Matéria
+      </button>
+    </div>
+    <div class="materia-grid" id="materiaGrid"></div>
+  </section>
+
+  <!-- ─────────── PAGE: PLANEJAMENTO ─────────── -->
+  <section class="page" id="page-planejamento">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Planejamento</h1>
+        <p class="page-subtitle">Organize sua semana</p>
+      </div>
+      <button class="btn btn-primary" id="addSessaoBtn">
+        <i data-lucide="plus"></i> Agendar Sessão
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab active" data-tab="semanal">Semanal</button>
+      <button class="tab" data-tab="mensal">Mensal</button>
+    </div>
+
+    <div id="tab-semanal" class="tab-content active">
+      <div class="weekly-grid" id="weeklyGrid"></div>
+    </div>
+    <div id="tab-mensal" class="tab-content">
+      <div class="monthly-calendar" id="monthlyCalendar"></div>
+    </div>
+  </section>
+
+  <!-- ─────────── PAGE: ASSUNTOS ─────────── -->
+  <section class="page" id="page-assuntos">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Assuntos</h1>
+        <p class="page-subtitle">Controle seus tópicos</p>
+      </div>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="searchAssunto" placeholder="Pesquisar assunto..." />
+        </div>
+        <button class="btn btn-primary" id="addAssuntoBtn">
+          <i data-lucide="plus"></i> Novo Assunto
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtros de status -->
+    <div class="filter-bar">
+      <button class="filter active" data-filter="all">Todos</button>
+      <button class="filter" data-filter="nao-iniciado">Não Iniciado</button>
+      <button class="filter" data-filter="estudando">Estudando</button>
+      <button class="filter" data-filter="revisando">Revisando</button>
+      <button class="filter" data-filter="concluido">Concluído</button>
+    </div>
+
+    <div id="assuntosContainer"></div>
+  </section>
+
+  <!-- ─────────── PAGE: REVISÕES ─────────── -->
+  <section class="page" id="page-revisoes">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Revisões</h1>
+        <p class="page-subtitle">Sistema de repetição espaçada</p>
+      </div>
+    </div>
+    <div class="revisoes-tabs tab-bar">
+      <button class="tab active" data-rev="hoje">Hoje <span class="badge" id="revHojeCount">0</span></button>
+      <button class="tab" data-rev="proximas">Próximas</button>
+      <button class="tab" data-rev="concluidas">Concluídas</button>
+    </div>
+    <div id="revisoesContainer"></div>
+  </section>
+
+  <!-- ─────────── PAGE: SIMULADOS ─────────── -->
+  <section class="page" id="page-simulados">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Simulados & Questões</h1>
+        <p class="page-subtitle">Acompanhe seu desempenho</p>
+      </div>
+      <button class="btn btn-primary" id="addSimuladoBtn">
+        <i data-lucide="plus"></i> Registrar Simulado
+      </button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card" data-color="blue">
+        <div class="stat-icon"><i data-lucide="file-text"></i></div>
+        <div class="stat-info"><span class="stat-label">Questões Feitas</span><span class="stat-value" id="totalQuestoes">0</span></div>
+      </div>
+      <div class="stat-card" data-color="green">
+        <div class="stat-icon"><i data-lucide="check-circle"></i></div>
+        <div class="stat-info"><span class="stat-label">Taxa de Acerto</span><span class="stat-value" id="taxaAcerto">0%</span></div>
+      </div>
+      <div class="stat-card" data-color="amber">
+        <div class="stat-icon"><i data-lucide="layers"></i></div>
+        <div class="stat-info"><span class="stat-label">Simulados</span><span class="stat-value" id="totalSimulados">0</span></div>
+      </div>
+      <div class="stat-card" data-color="purple">
+        <div class="stat-icon"><i data-lucide="trending-up"></i></div>
+        <div class="stat-info"><span class="stat-label">Melhor Resultado</span><span class="stat-value" id="melhorResultado">—</span></div>
+      </div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="card chart-card">
+        <div class="card-header"><h3>Desempenho por Matéria</h3></div>
+        <div class="chart-wrap"><canvas id="simChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Histórico de Simulados</h3></div>
+        <div id="simuladosList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── PAGE: ANOTAÇÕES ─────────── -->
+  <section class="page" id="page-anotacoes">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Anotações</h1>
+        <p class="page-subtitle">Seus resumos e anotações</p>
+      </div>
+      <button class="btn btn-primary" id="addNotaBtn">
+        <i data-lucide="plus"></i> Nova Nota
+      </button>
+    </div>
+    <div class="notas-layout">
+      <div class="notas-list" id="notasList"></div>
+      <div class="nota-editor" id="notaEditor">
+        <div class="editor-placeholder">
+          <i data-lucide="notebook-pen"></i>
+          <p>Selecione uma nota para editar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── PAGE: METAS ─────────── -->
+  <section class="page" id="page-metas">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Metas</h1>
+        <p class="page-subtitle">Seus objetivos de estudo</p>
+      </div>
+      <button class="btn btn-primary" id="addMetaBtn">
+        <i data-lucide="plus"></i> Nova Meta
+      </button>
+    </div>
+    <div class="tab-bar">
+      <button class="tab active" data-meta="diarias">Diárias</button>
+      <button class="tab" data-meta="semanais">Semanais</button>
+      <button class="tab" data-meta="mensais">Mensais</button>
+    </div>
+    <div id="metasContainer" class="metas-grid"></div>
+  </section>
+
+  <!-- ─────────── PAGE: CONQUISTAS ─────────── -->
+  <section class="page" id="page-conquistas">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Conquistas</h1>
+        <p class="page-subtitle">Seu progresso gamificado</p>
+      </div>
+    </div>
+
+    <!-- Level card -->
+    <div class="level-card">
+      <div class="level-info">
+        <div class="level-number" id="levelNumber">1</div>
+        <div>
+          <div class="level-title" id="levelTitle">Calouro</div>
+          <div class="level-xp" id="levelXpInfo">0 / 500 XP</div>
+        </div>
+      </div>
+      <div class="level-progress-wrap">
+        <div class="level-progress-bar">
+          <div class="level-progress-fill" id="levelProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="achievements-grid" id="achievementsGrid"></div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════ MODALS ═══════════ -->
+
+<!-- Modal genérico -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modalClose"><i data-lucide="x"></i></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Modal timer de sessão -->
+<div class="modal-overlay" id="timerModalOverlay">
+  <div class="modal modal-sm">
+    <h2 class="modal-title">Iniciar Sessão de Estudo</h2>
+    <div class="form-group">
+      <label>Matéria</label>
+      <select id="timerMateriaSelect"></select>
+    </div>
+    <div class="form-group">
+      <label>Assunto (opcional)</label>
+      <input type="text" id="timerAssuntoInput" placeholder="Ex: Funções do 2º grau" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelTimerModal">Cancelar</button>
+      <button class="btn btn-primary" id="confirmTimerStart">
+        <i data-lucide="play"></i> Iniciar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
